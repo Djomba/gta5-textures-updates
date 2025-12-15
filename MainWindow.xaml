@@ -1,0 +1,267 @@
+<Window x:Class="AdvocateHelper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Адвокат Хелпер" Height="600" Width="800"
+        Background="{StaticResource DarkBlueBackground}"
+        Foreground="{StaticResource LightText}"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResize"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        MouseDown="Window_MouseDown">
+    
+    <Window.Resources>
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource DarkBlueBackground}"/>
+        </Style>
+    </Window.Resources>
+    
+    <Border CornerRadius="10" Background="{StaticResource DarkBlueBackground}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Title Bar -->
+            <Grid Grid.Row="0" Background="{StaticResource DarkBlueSecondary}" MouseDown="TitleBar_MouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" 
+                          Text="Адвокат Хелпер" 
+                          FontSize="18" 
+                          FontWeight="Bold"
+                          VerticalAlignment="Center"
+                          Margin="15,10"
+                          Foreground="{StaticResource WhiteText}"/>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="⚙" 
+                           Width="40" 
+                           Height="30"
+                           Padding="0"
+                           FontSize="16"
+                           Click="SettingsButton_Click"
+                           ToolTip="Настройки"/>
+                    <Button Content="─" 
+                           Width="40" 
+                           Height="30"
+                           Padding="0"
+                           FontSize="16"
+                           Click="MinimizeButton_Click"
+                           ToolTip="Свернуть в трей"/>
+                    <Button Content="✕" 
+                           Width="40" 
+                           Height="30"
+                           Padding="0"
+                           FontSize="16"
+                           Click="CloseButton_Click"
+                           ToolTip="Закрыть"/>
+                </StackPanel>
+            </Grid>
+            
+            <!-- Main Content -->
+            <TabControl Grid.Row="1" Margin="10">
+                <!-- Вкладка 1: Читать Закон -->
+                <TabItem Header="📖 Читать Закон">
+                    <Grid Margin="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Label Content="Номер статьи:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBox x:Name="ArticleSearchTextBox" 
+                                   Width="150" 
+                                   VerticalAlignment="Center"
+                                   KeyDown="ArticleSearchTextBox_KeyDown"/>
+                            <Button Content="Найти" 
+                                  Margin="10,0,0,0"
+                                  Click="SearchButton_Click"/>
+                        </StackPanel>
+                        
+                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="ArticleResultPanel" Visibility="Collapsed">
+                                <TextBlock x:Name="ArticleTitleTextBlock" 
+                                         FontSize="20" 
+                                         FontWeight="Bold"
+                                         Margin="0,0,0,10"/>
+                                
+                                <TextBlock x:Name="ArticleSeverityTextBlock" 
+                                         FontSize="14" 
+                                         FontWeight="SemiBold"
+                                         Margin="0,0,0,15"/>
+                                
+                                <TextBlock x:Name="ArticleDescriptionTextBlock" 
+                                         FontSize="14" 
+                                         TextWrapping="Wrap"
+                                         Margin="0,0,0,15"
+                                         LineHeight="22"/>
+                                
+                                <TextBlock FontSize="16" FontWeight="Bold" Margin="0,10,0,5">
+                                    <Run Text="Базовая сумма залога: "/>
+                                    <Run x:Name="ArticleBailTextBlock" Foreground="{StaticResource AccentBlueBright}"/>
+                                </TextBlock>
+                            </StackPanel>
+                            
+                            <TextBlock x:Name="ArticleNotFoundTextBlock" 
+                                     Text="Введите номер статьи и нажмите 'Найти'"
+                                     FontSize="14"
+                                     Foreground="{StaticResource LightText}"
+                                     TextAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Margin="0,50,0,0"/>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+                
+                <!-- Вкладка 2: Калькулятор Залога -->
+                <TabItem Header="🧮 Калькулятор Залога">
+                    <Grid Margin="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Label Content="Статьи:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBox x:Name="ArticlesInputTextBox" 
+                                   Width="400" 
+                                   VerticalAlignment="Center"
+                                   ToolTip="Введите номера статей через запятую или пробел (например: 17.3, 17.6)"/>
+                            <Button Content="Рассчитать" 
+                                  Margin="10,0,0,0"
+                                  Click="CalculateButton_Click"/>
+                        </StackPanel>
+                        
+                        <DataGrid x:Name="ViolationsDataGrid" 
+                                Grid.Row="2"
+                                AutoGenerateColumns="False"
+                                IsReadOnly="True"
+                                HeadersVisibility="Column"
+                                Background="{StaticResource DarkBlueSecondary}"
+                                BorderBrush="{StaticResource AccentBlue}"
+                                RowBackground="{StaticResource DarkBlueSecondary}"
+                                AlternatingRowBackground="{StaticResource DarkBlueBackground}"
+                                GridLinesVisibility="None"
+                                Margin="0,0,0,15">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Статья" Binding="{Binding Article}" Width="100"/>
+                                <DataGridTextColumn Header="Нарушение" Binding="{Binding Title}" Width="*"/>
+                                <DataGridTextColumn Header="Тяжесть" Binding="{Binding SeverityLabel}" Width="150">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextAlignment" Value="Center"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="Сумма залога" Binding="{Binding Bail, StringFormat='${0}'}" Width="150">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextAlignment" Value="Right"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        
+                        <Border Grid.Row="3" 
+                              Background="{StaticResource DarkBlueSecondary}" 
+                              CornerRadius="6" 
+                              Padding="15"
+                              BorderBrush="{StaticResource AccentBlue}"
+                              BorderThickness="2">
+                            <StackPanel>
+                                <TextBlock x:Name="TotalBailTextBlock" 
+                                         FontSize="24" 
+                                         FontWeight="Bold"
+                                         Foreground="{StaticResource AccentBlueBright}"
+                                         Margin="0,0,0,10"
+                                         HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="DetailsTextBlock" 
+                                         FontSize="14" 
+                                         TextWrapping="Wrap"
+                                         TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+                
+                <!-- Вкладка 3: О программе -->
+                <TabItem Header="ℹ️ О программе">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="30" VerticalAlignment="Center">
+                            <TextBlock Text="Адвокат Хелпер" 
+                                     FontSize="28" 
+                                     FontWeight="Bold"
+                                     HorizontalAlignment="Center"
+                                     Margin="0,0,0,10"/>
+                            
+                            <TextBlock Text="Версия 1.0" 
+                                     FontSize="18"
+                                     HorizontalAlignment="Center"
+                                     Margin="0,0,0,30"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                     FontSize="14" 
+                                     LineHeight="24"
+                                     Margin="0,0,0,20"
+                                     TextAlignment="Justify">
+                                <Run Text="Программа создана для помощи игрокам проектов GTA 5 RolePlay (в частности, сервера Murrieta) в оперативном доступе к Уголовному Кодексу штата San Andreas и расчету судебных издержек. "/>
+                                <Run Text="Помните, что точная трактовка закона и окончательный приговор всегда остаются за судьей!" FontWeight="Bold"/>
+                            </TextBlock>
+                            
+                            <TextBlock x:Name="LastUpdateTextBlock" 
+                                     TextWrapping="Wrap" 
+                                     FontSize="12"
+                                     Margin="0,0,0,30"
+                                     Foreground="{StaticResource AccentBlueBright}"/>
+                            
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="Проверить обновления" 
+                                      Margin="0,0,10,0"
+                                      Click="CheckUpdatesButton_Click"/>
+                                <Button Content="Связь с разработчиком" 
+                                      Click="ContactDeveloperButton_Click"/>
+                            </StackPanel>
+                            
+                            <Button Content="⚙ Админ-панель" 
+                                  Margin="0,30,0,0"
+                                  HorizontalAlignment="Center"
+                                  Click="AdminPanelButton_Click"
+                                  Background="{StaticResource AccentBlueBright}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+            
+            <!-- Opacity Control -->
+            <Grid Grid.Row="2" Background="{StaticResource DarkBlueSecondary}" Height="50">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0">
+                    <Label Content="Прозрачность:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Slider x:Name="OpacitySlider" 
+                          Width="200" 
+                          Minimum="20" 
+                          Maximum="100" 
+                          Value="80"
+                          ValueChanged="OpacitySlider_ValueChanged"
+                          VerticalAlignment="Center"/>
+                    <TextBlock x:Name="OpacityValueTextBlock" 
+                             Text="80%" 
+                             Margin="10,0,0,0"
+                             VerticalAlignment="Center"
+                             Width="40"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
