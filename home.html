@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gym World | Главная</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="app-body" data-page="home">
+    <header class="topbar">
+      <a class="logo" href="./home.html">Gym World</a>
+      <nav>
+        <a class="nav-link active" href="./home.html">Главная</a>
+        <a class="nav-link" href="./workouts.html">Тренировки</a>
+      </nav>
+      <button id="logout-btn" class="btn btn-ghost" type="button">Выйти</button>
+    </header>
+
+    <main class="container">
+      <section class="hero-card">
+        <div>
+          <p class="badge">Добро пожаловать</p>
+          <h1 id="welcome-title">Ваш личный мир гимнастики</h1>
+          <p class="subtitle">
+            Мы формируем здоровые привычки, развиваем гибкость и силу для детей
+            и взрослых в комфортном темпе.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./workouts.html">Выбрать тренировку</a>
+            <button id="collect-stats-btn" class="btn btn-secondary" type="button">
+              Обновить статистику
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="metric-card">
+            <span>Программ в каталоге</span>
+            <strong>18</strong>
+          </div>
+          <div class="metric-card">
+            <span>Средняя тренировка</span>
+            <strong>35 мин</strong>
+          </div>
+          <div class="metric-card">
+            <span>Поддержка тренера</span>
+            <strong>24/7</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Статистика пользователя</h2>
+        <p class="subtitle">Данные собираются только после вашего согласия.</p>
+        <div id="stats-grid" class="stats-grid"></div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

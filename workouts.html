@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gym World | Тренировки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="app-body" data-page="workouts">
+    <header class="topbar">
+      <a class="logo" href="./home.html">Gym World</a>
+      <nav>
+        <a class="nav-link" href="./home.html">Главная</a>
+        <a class="nav-link active" href="./workouts.html">Тренировки</a>
+      </nav>
+      <button id="logout-btn" class="btn btn-ghost" type="button">Выйти</button>
+    </header>
+
+    <main class="container">
+      <section class="hero-card compact">
+        <div>
+          <p class="badge">Выбор тренировок</p>
+          <h1>Подберите программу под свой уровень и цель</h1>
+          <p>
+            Все занятия рассчитаны на безопасную и постепенную нагрузку.
+            Доступно для детей и взрослых.
+          </p>
+        </div>
+      </section>
+
+      <section class="workout-grid">
+        <article class="workout-card panel">
+          <h3>Детский старт (6–10 лет)</h3>
+          <p>Игровая гимнастика, координация, осанка и базовая растяжка.</p>
+          <ul>
+            <li>3 тренировки в неделю</li>
+            <li>Длительность: 35 минут</li>
+            <li>Уровень: начальный</li>
+          </ul>
+          <button class="btn btn-primary" type="button">Выбрать программу</button>
+        </article>
+
+        <article class="workout-card panel">
+          <h3>Юниор баланс (11–16 лет)</h3>
+          <p>Развитие гибкости и силы корпуса с акцентом на технику движений.</p>
+          <ul>
+            <li>4 тренировки в неделю</li>
+            <li>Длительность: 45 минут</li>
+            <li>Уровень: средний</li>
+          </ul>
+          <button class="btn btn-primary" type="button">Выбрать программу</button>
+        </article>
+
+        <article class="workout-card panel">
+          <h3>Взрослый тонус</h3>
+          <p>Функциональные упражнения, мобильность суставов и мягкое кардио.</p>
+          <ul>
+            <li>3 тренировки в неделю</li>
+            <li>Длительность: 50 минут</li>
+            <li>Уровень: начальный/средний</li>
+          </ul>
+          <button class="btn btn-primary" type="button">Выбрать программу</button>
+        </article>
+
+        <article class="workout-card panel">
+          <h3>Pro гибкость + сила</h3>
+          <p>Интенсивная программа для опытных учеников с персональным планом.</p>
+          <ul>
+            <li>5 тренировок в неделю</li>
+            <li>Длительность: 60 минут</li>
+            <li>Уровень: продвинутый</li>
+          </ul>
+          <button class="btn btn-primary" type="button">Выбрать программу</button>
+        </article>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

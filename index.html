@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gym World | Авторизация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="auth-body" data-page="auth">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <main class="auth-wrapper">
+      <section class="brand-panel">
+        <p class="badge">Gym World</p>
+        <h1>Гимнастика для детей и взрослых</h1>
+        <p>
+          Персональные планы, мягкий старт для начинающих и усиленные
+          тренировки для тех, кто хочет быстрый прогресс.
+        </p>
+        <ul class="feature-list">
+          <li>Авторские программы по уровням подготовки</li>
+          <li>Безопасные разминки и восстановление</li>
+          <li>Контроль активности и полезная статистика</li>
+        </ul>
+      </section>
+
+      <section class="auth-card">
+        <h2>Вход в личный кабинет</h2>
+        <p class="subtitle">
+          Введите данные, чтобы открыть доступ к тренировкам и прогрессу.
+        </p>
+        <form id="auth-form" class="form-grid">
+          <label>
+            Имя
+            <input
+              type="text"
+              name="name"
+              placeholder="Например: Анна"
+              required
+            />
+          </label>
+          <label>
+            Email
+            <input
+              type="email"
+              name="email"
+              placeholder="name@example.com"
+              required
+            />
+          </label>
+          <label>
+            Телефон
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+7 (999) 123-45-67"
+              required
+            />
+          </label>
+          <label>
+            Пароль
+            <input
+              type="password"
+              name="password"
+              placeholder="Минимум 6 символов"
+              minlength="6"
+              required
+            />
+          </label>
+          <label class="consent-box">
+            <input id="stats-consent" type="checkbox" required />
+            Я согласен(на) на сбор статистики для аналитики сервиса.
+          </label>
+          <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+        <p class="consent-note">
+          Нажимая «Войти», вы соглашаетесь на сбор статистики: устройство, город,
+          IP и геолокация (по разрешению браузера), а также указанный телефон.
+        </p>
+        <p id="auth-message" class="message"></p>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
